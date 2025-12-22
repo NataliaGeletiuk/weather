@@ -1,17 +1,7 @@
-import {api_key, base_url} from "../utils/constans.js";
+import {api_key, base_url} from "../../utils/constans.js";
+import {setMessage} from "../massage/massageSlice.js";
+import {setWeather} from "../weatherInfo/weatherInfoSlice.js";
 
-export const SET_WEATHER = 'SET_WEATHER';
-export const SET_MESSAGE = 'SET_MESSAGE';
-
-export const setWeather = weather => ({
-    type: SET_WEATHER,
-    payload: weather,
-});
-
-export const setMessage = message => ({
-    type: SET_MESSAGE,
-    payload: message,
-});
 
 export const fetchWeather = city => dispatch => {
     fetch(`${base_url}?q=${city}&appid=${api_key}&units=metric`)

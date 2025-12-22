@@ -1,7 +1,4 @@
-import {applyMiddleware, legacy_createStore as createStore} from "redux";
-import {thunk} from "redux-thunk";
-import logger from "redux-logger";
-import {rootReducer} from "../reducers/rootReducer.js";
+
 
 // type State = {
 //     weatherInfo: Object,
@@ -13,4 +10,12 @@ import {rootReducer} from "../reducers/rootReducer.js";
 //     message:'Enter city name'
 // }
 
-export const store = createStore(rootReducer, applyMiddleware(thunk, logger))
+import {configureStore} from "@reduxjs/toolkit";
+import weatherInfo from "../features/weatherInfo/weatherInfoSlice.js";
+import message from "../features/massage/massageSlice.js";
+
+export const store = configureStore( {
+    reducer:{
+        weatherInfo, message
+    }
+})
