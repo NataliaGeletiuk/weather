@@ -1,11 +1,14 @@
 import {useState} from "react";
+import {useDispatch} from "react-redux";
+import {fetchWeather} from "../actions/weatherAction.js";
 
-const Form = ({getWeather}) => {
+const Form = () => {
 const [city, setCity] = useState('')
+    const dispatch = useDispatch();
+
     const handleClickSubmit = e => {
         e.preventDefault();
-        const city = e.currentTarget.city.value.trim();
-        getWeather(city);
+       dispatch(fetchWeather(city));
         setCity('');
     }
     return (
